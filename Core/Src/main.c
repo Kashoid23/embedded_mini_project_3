@@ -21,7 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "button.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -43,8 +43,7 @@
 
 /* USER CODE BEGIN PV */
 volatile uint32_t g_loop_count = 0;
-volatile GPIO_PinState g_btn_raw;
-volatile uint32_t g_btn_changes = 0;
+volatile uint32_t g_press_count = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -89,7 +88,7 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+  Button_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -100,15 +99,10 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 	g_loop_count++;
-	GPIO_PinState now = HAL_GPIO_ReadPin(ENC_SW_GPIO_Port, ENC_SW_Pin);
-
-	if (now != g_btn_raw)
+	if (Button_WasPressed())
 	{
-		g_btn_changes++;
+		g_press_count++;
 	}
-
-	g_btn_raw = now;
-
   }
   /* USER CODE END 3 */
 }
