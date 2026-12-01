@@ -25,6 +25,7 @@
 #include "encoder.h"
 #include "seg7.h"
 #include "buzzer.h"
+#include "safe.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -47,9 +48,7 @@ TIM_HandleTypeDef htim3;
 TIM_HandleTypeDef htim4;
 
 /* USER CODE BEGIN PV */
-volatile uint32_t g_loop_count = 0;
-volatile uint8_t g_demo_digit = 0;
-volatile uint8_t g_demo_melody = 0;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -101,8 +100,8 @@ int main(void)
   Seg7_Init();
   Button_Init();
   Encoder_Init();
-  Seg7_ShowDigit(g_demo_digit);
   Buzzer_Init();
+  Safe_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -112,22 +111,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	g_loop_count++;
-	if (Button_WasPressed())
-	{
-		Buzzer_Play((Melody_t)g_demo_melody);
-		g_demo_melody = (uint8_t)((g_demo_melody + 1u) % 4u);
-	}
-
-	const int32_t steps = Encoder_ReadDetents();
-	if (steps != 0)
-	{
-		/* 0..9 (-1 -> 9, +1 -> 1, +10 -> 0, -10 -> 0) */
-		const int32_t next = ((int32_t)g_demo_digit + (steps % 10) + 10) % 10;
-		g_demo_digit = (uint8_t)next;
-		Seg7_ShowDigit(g_demo_digit);
-	}
-
+	Safe_Update();
 	Buzzer_Update();
   }
   /* USER CODE END 3 */

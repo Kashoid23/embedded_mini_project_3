@@ -4,8 +4,6 @@
 
 extern TIM_HandleTypeDef htim3;
 
-volatile int32_t g_enc_total = 0;
-
 static uint16_t s_last_count = 0u;
 static int32_t s_accum = 0;
 
@@ -30,7 +28,6 @@ int32_t Encoder_ReadDetents(void)
 	const int32_t delta = (int32_t)diff * ENC_DIRECTION;
 	s_last_count = now;
 
-	g_enc_total += delta;
 	s_accum += delta;
 
 	const int32_t steps = s_accum / ENC_COUNT_PER_DETENT;

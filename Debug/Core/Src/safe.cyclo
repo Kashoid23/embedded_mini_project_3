@@ -1,0 +1,9 @@
+../Core/Src/safe.c:19:13:enter_state	1
+../Core/Src/safe.c:24:15:dial_direction	2
+../Core/Src/safe.c:29:13:begin_digit	1
+../Core/Src/safe.c:35:13:begin_attempt	2
+../Core/Src/safe.c:46:13:increment_digit	1
+../Core/Src/safe.c:52:13:confirm_digit	2
+../Core/Src/safe.c:66:13:handle_entering	6
+../Core/Src/safe.c:88:6:Safe_Init	1
+../Core/Src/safe.c:93:6:Safe_Update	2
