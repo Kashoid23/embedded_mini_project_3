@@ -43,6 +43,8 @@
 
 /* USER CODE BEGIN PV */
 volatile uint32_t g_loop_count = 0;
+volatile GPIO_PinState g_btn_raw;
+volatile uint32_t g_btn_changes = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -98,6 +100,15 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 	g_loop_count++;
+	GPIO_PinState now = HAL_GPIO_ReadPin(ENC_SW_GPIO_Port, ENC_SW_Pin);
+
+	if (now != g_btn_raw)
+	{
+		g_btn_changes++;
+	}
+
+	g_btn_raw = now;
+
   }
   /* USER CODE END 3 */
 }
@@ -154,13 +165,21 @@ void SystemClock_Config(void)
   */
 static void MX_GPIO_Init(void)
 {
+  GPIO_InitTypeDef GPIO_InitStruct = {0};
   /* USER CODE BEGIN MX_GPIO_Init_1 */
 
   /* USER CODE END MX_GPIO_Init_1 */
 
   /* GPIO Ports Clock Enable */
   __HAL_RCC_GPIOH_CLK_ENABLE();
+  __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOA_CLK_ENABLE();
+
+  /*Configure GPIO pin : ENC_SW_Pin */
+  GPIO_InitStruct.Pin = ENC_SW_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(ENC_SW_GPIO_Port, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
