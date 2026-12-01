@@ -1,0 +1,4 @@
+../Core/Src/seg7.c:47:13:write_pattern	2
+../Core/Src/seg7.c:57:6:Seg7_Init	1
+../Core/Src/seg7.c:62:6:Seg7_ShowPattern	2
+../Core/Src/seg7.c:70:6:Seg7_ShowDigit	2

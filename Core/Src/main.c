@@ -23,6 +23,7 @@
 /* USER CODE BEGIN Includes */
 #include "button.h"
 #include "encoder.h"
+#include "seg7.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,7 +47,7 @@ TIM_HandleTypeDef htim3;
 /* USER CODE BEGIN PV */
 volatile uint32_t g_loop_count = 0;
 volatile uint32_t g_press_count = 0;
-volatile int32_t g_detents_total = 0;
+volatile uint8_t g_demo_digit = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -93,8 +94,10 @@ int main(void)
   MX_GPIO_Init();
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
+  Seg7_Init();
   Button_Init();
   Encoder_Init();
+  Seg7_ShowDigit(g_demo_digit);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -109,7 +112,15 @@ int main(void)
 	{
 		g_press_count++;
 	}
-	g_detents_total += Encoder_ReadDetents();
+
+	const int32_t steps = Encoder_ReadDetents();
+	if (steps != 0)
+	{
+		/* 0..9 (-1 -> 9, +1 -> 1, +10 -> 0, -10 -> 0) */
+		const int32_t next = ((int32_t)g_demo_digit + (steps % 10) + 10) % 10;
+		g_demo_digit = (uint8_t)next;
+		Seg7_ShowDigit(g_demo_digit);
+	}
   }
   /* USER CODE END 3 */
 }
@@ -225,11 +236,31 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOB, SEG_A_Pin|SEG_B_Pin|SEG_C_Pin|SEG_D_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOA, SEG_E_Pin|SEG_F_Pin|SEG_G_Pin, GPIO_PIN_SET);
+
   /*Configure GPIO pin : ENC_SW_Pin */
   GPIO_InitStruct.Pin = ENC_SW_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(ENC_SW_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : SEG_A_Pin SEG_B_Pin SEG_C_Pin SEG_D_Pin */
+  GPIO_InitStruct.Pin = SEG_A_Pin|SEG_B_Pin|SEG_C_Pin|SEG_D_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : SEG_E_Pin SEG_F_Pin SEG_G_Pin */
+  GPIO_InitStruct.Pin = SEG_E_Pin|SEG_F_Pin|SEG_G_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 

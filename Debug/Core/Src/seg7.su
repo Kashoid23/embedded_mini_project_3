@@ -1,0 +1,4 @@
+../Core/Src/seg7.c:47:13:write_pattern	24	static
+../Core/Src/seg7.c:57:6:Seg7_Init	8	static
+../Core/Src/seg7.c:62:6:Seg7_ShowPattern	16	static
+../Core/Src/seg7.c:70:6:Seg7_ShowDigit	16	static

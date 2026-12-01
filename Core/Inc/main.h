@@ -59,6 +59,20 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define ENC_SW_Pin GPIO_PIN_0
 #define ENC_SW_GPIO_Port GPIOB
+#define SEG_A_Pin GPIO_PIN_12
+#define SEG_A_GPIO_Port GPIOB
+#define SEG_B_Pin GPIO_PIN_13
+#define SEG_B_GPIO_Port GPIOB
+#define SEG_C_Pin GPIO_PIN_14
+#define SEG_C_GPIO_Port GPIOB
+#define SEG_D_Pin GPIO_PIN_15
+#define SEG_D_GPIO_Port GPIOB
+#define SEG_E_Pin GPIO_PIN_8
+#define SEG_E_GPIO_Port GPIOA
+#define SEG_F_Pin GPIO_PIN_9
+#define SEG_F_GPIO_Port GPIOA
+#define SEG_G_Pin GPIO_PIN_10
+#define SEG_G_GPIO_Port GPIOA
 
 /* USER CODE BEGIN Private defines */
 
