@@ -1,1 +1,8 @@
-../Core/Src/buzzer.c:7:6:Buzzer_Init	1
+../Core/Src/buzzer.c:76:13:set_static_compare_value	1
+../Core/Src/buzzer.c:81:13:set_tone	2
+../Core/Src/buzzer.c:93:22:current_note	1
+../Core/Src/buzzer.c:98:13:start_current_note	1
+../Core/Src/buzzer.c:104:6:Buzzer_Init	1
+../Core/Src/buzzer.c:110:6:Buzzer_Play	1
+../Core/Src/buzzer.c:117:6:Buzzer_Stop	1
+../Core/Src/buzzer.c:123:6:Buzzer_Update	5

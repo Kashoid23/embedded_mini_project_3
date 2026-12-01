@@ -48,8 +48,8 @@ TIM_HandleTypeDef htim4;
 
 /* USER CODE BEGIN PV */
 volatile uint32_t g_loop_count = 0;
-volatile uint32_t g_press_count = 0;
 volatile uint8_t g_demo_digit = 0;
+volatile uint8_t g_demo_melody = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -115,7 +115,8 @@ int main(void)
 	g_loop_count++;
 	if (Button_WasPressed())
 	{
-		g_press_count++;
+		Buzzer_Play((Melody_t)g_demo_melody);
+		g_demo_melody = (uint8_t)((g_demo_melody + 1u) % 4u);
 	}
 
 	const int32_t steps = Encoder_ReadDetents();
@@ -126,6 +127,8 @@ int main(void)
 		g_demo_digit = (uint8_t)next;
 		Seg7_ShowDigit(g_demo_digit);
 	}
+
+	Buzzer_Update();
   }
   /* USER CODE END 3 */
 }
