@@ -22,6 +22,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "button.h"
+#include "encoder.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -45,7 +46,7 @@ TIM_HandleTypeDef htim3;
 /* USER CODE BEGIN PV */
 volatile uint32_t g_loop_count = 0;
 volatile uint32_t g_press_count = 0;
-volatile uint16_t g_enc_cnt = 0;
+volatile int32_t g_detents_total = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -93,7 +94,7 @@ int main(void)
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
   Button_Init();
-  HAL_TIM_Encoder_Start(&htim3, TIM_CHANNEL_ALL);
+  Encoder_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -108,7 +109,7 @@ int main(void)
 	{
 		g_press_count++;
 	}
-	g_enc_cnt = (uint16_t)__HAL_TIM_GET_COUNTER(&htim3);
+	g_detents_total += Encoder_ReadDetents();
   }
   /* USER CODE END 3 */
 }
