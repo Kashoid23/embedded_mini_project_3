@@ -11,7 +11,7 @@
 
 ## Схема підключення
 
-<img width="1300" height="1227" alt="schematic" src="https://github.com/user-attachments/assets/6db41f1c-4189-47d6-9699-7b5e35f23f09" />
+<img width="1400" height="1500" alt="schematic_proteus" src="https://github.com/user-attachments/assets/76100092-fedd-4522-adf0-ca7e2573c98e" />
 
 | Компонент | STM32F411 |
 |---|---|
