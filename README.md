@@ -28,6 +28,13 @@
 
 ## Налаштування CubeMX
 
+<img width="1888" height="836" alt="Знімок екрана 2026-12-02 113751" src="https://github.com/user-attachments/assets/89e84d02-5af7-4acd-9e26-f6a2842fbbf9" />
+<img width="1891" height="834" alt="Знімок екрана 2026-12-02 113837" src="https://github.com/user-attachments/assets/deca5b6f-e35d-4d73-9839-ebe572964780" />
+<img width="1885" height="840" alt="Знімок екрана 2026-12-02 113902" src="https://github.com/user-attachments/assets/fdb9c103-244c-4097-9aa0-bb2f31eb7c7f" />
+<img width="1888" height="834" alt="Знімок екрана 2026-12-02 114010" src="https://github.com/user-attachments/assets/12ea1022-1092-49cc-897e-8ecafd852fe6" />
+<img width="1887" height="833" alt="Знімок екрана 2026-12-02 114108" src="https://github.com/user-attachments/assets/ae5adb86-2d2e-4e5d-9f2e-3572577f3365" />
+<img width="1880" height="820" alt="Знімок екрана 2026-12-02 114404" src="https://github.com/user-attachments/assets/06c11530-b8b5-4ca7-8140-a1a31fd81ac3" />
+
 | Розділ | Параметр | Значення |
 |---|---|---|
 | RCC | HSE | Crystal/Ceramic Resonator |
