@@ -21,9 +21,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "button.h"
-#include "encoder.h"
 #include "seg7.h"
+#include "encoder.h"
+#include "button.h"
 #include "buzzer.h"
 #include "safe.h"
 /* USER CODE END Includes */
@@ -98,8 +98,8 @@ int main(void)
   MX_TIM4_Init();
   /* USER CODE BEGIN 2 */
   Seg7_Init();
-  Button_Init();
   Encoder_Init();
+  Button_Init();
   Buzzer_Init();
   Safe_Init();
   /* USER CODE END 2 */
